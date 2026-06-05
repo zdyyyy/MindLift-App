@@ -1,0 +1,23 @@
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+  datasource:
+    url: jdbc:h2:mem:mindlift_test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+mindlift:
+  jwt:
+    secret: test-jwt-secret-must-be-at-least-32-characters-long
+  scheduler:
+    enabled: false
+  demo-features:
+    enabled: true
+  rabbitmq:
+    enabled: false

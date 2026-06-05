@@ -1,0 +1,53 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: mindlift-backend
+  profiles:
+    active: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+  endpoint:
+    health:
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: MindLift API
+    description: Mental wellness REST backend
+
+logging:
+  level:
+    com.mindlift: INFO
+    com.mindlift.aspect: DEBUG
+
+mindlift:
+  jwt:
+    secret: ${MINDLIFT_JWT_SECRET:mindlift-dev-secret-change-in-production-min-32-chars}
+    expiration-ms: 86400000
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: https://api.openai.com/v1
+  google:
+    maps-api-key: ${GOOGLE_MAPS_API_KEY:}
+  cache:
+    genres-ttl-minutes: 30
+    songs-ttl-minutes: 15
+  scheduler:
+    mood-retention-days: 365
+    enabled: true
+  demo-features:
+    enabled: false
+  rabbitmq:
+    enabled: true
+    exchange: mindlift.events
+    mood-recorded-queue: mindlift.mood.recorded
+    mood-recorded-routing-key: mood.recorded
