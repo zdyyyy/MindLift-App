@@ -14,3 +14,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Web rewrite
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
